@@ -1,81 +1,48 @@
 # App app
 
-## Run the app
+# OTP Page (Flet)
 
-### uv
+Small Flet-based UI for an OTP verification screen.
 
-Run as a desktop app:
+## Requirements
 
-```
-uv run flet run
-```
+- Python 3.9+
+- See project dependencies in [pyproject.toml](pyproject.toml) (uses `flet==0.28.3`)
 
-Run as a web app:
+## Install
 
-```
-uv run flet run --web
-```
-
-### Poetry
-
-Install dependencies from `pyproject.toml`:
-
-```
+```sh
 poetry install
+# or
+pip install flet==0.28.3
 ```
 
-Run as a desktop app:
-
-```
-poetry run flet run
-```
-
-Run as a web app:
-
-```
-poetry run flet run --web
-```
-
-For more details on running the app, refer to the [Getting Started Guide](https://flet.dev/docs/getting-started/).
-
-## Build the app
-
-### Android
-
-```
-flet build apk -v
-```
-
-For more details on building and signing `.apk` or `.aab`, refer to the [Android Packaging Guide](https://flet.dev/docs/publish/android/).
-
-### iOS
-
-```
-flet build ipa -v
-```
-
-For more details on building and signing `.ipa`, refer to the [iOS Packaging Guide](https://flet.dev/docs/publish/ios/).
-
-### macOS
-
-```
-flet build macos -v
-```
-
-For more details on building macOS package, refer to the [macOS Packaging Guide](https://flet.dev/docs/publish/macos/).
-
-### Linux
-
-```
-flet build linux -v
-```
-
-For more details on building Linux package, refer to the [Linux Packaging Guide](https://flet.dev/docs/publish/linux/).
-
-### Windows
-
-```
-flet build windows -v
-```
-
-For more details on building Windows package, refer to the [Windows Packaging Guide](https://flet.dev/docs/publish/windows/).
+Project layout
+   1. pyproject.toml — project metadata and dependencies
+   2. .gitignore — ignored files (includes storage/)
+   3. src/main.py — main OTP screen entrypoint (contains main)
+        starts app with assets dir and registers fonts
+    src/test.py — smaller demo page (contains main)
+    src/components/components.py — UI components:
+        otp_box
+        text_box
+        box_container
+    Assets:
+        src/assets/logos/my_logo.png
+        src/assets/fonts/Poppins-Regular.ttf (and other Poppins fonts)
+Key symbols
+    Entrypoints:
+        main — app entry for the OTP screen
+            run with "flet run --web main.py" or
+            "flet run main.py" for native window
+        main — demo entry
+    Components:
+        components.otp_box
+        components.text_box
+        components.box_container
+Notes
+    Fonts are loaded from /src/assets/fonts in the app; ensure the assets_dir and paths match when packaging.
+    .gitignore already excludes the local storage/ folder.
+Contributing
+    Open issues or PRs. Keep changes small and focused.
+    Update this README if you change run instructions or add new entrypoints.
